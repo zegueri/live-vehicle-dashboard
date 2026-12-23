@@ -2,6 +2,8 @@
 
 Simulated cars drive on the real roads of Belval and Esch-sur-Alzette, on a live map, with live charts for each car.
 
+**Live app:** https://live-vehicle-dashboard.vercel.app
+
 ![The map with its cars, and the details of one car on the right](docs/screenshot.jpg)
 
 Click a car to see its details. Blue cars are moving. Orange cars are stopped, at a red light or behind another car. 2x and 5x make the time go faster, not the cars: a car at 40 km/h still drives at 40 km/h.
@@ -18,6 +20,8 @@ npm run dev
 Then open http://localhost:5173. The server uses port 3000.
 
 `npm test` runs the tests. `npm run build` checks the types and builds the page in `dist`.
+
+To put it online, a Node host runs the server with `npm start`, and a static host serves the files in `dist`. The page connects to the server written in `client/.env.production`, so change this address before the build if you use your own server.
 
 ## How it works
 
