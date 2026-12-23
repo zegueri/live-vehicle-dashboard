@@ -35,3 +35,30 @@ h1 {
   margin: 0;
   font-size: 18px;
 }
+
+.notice {
+  position: absolute;
+  z-index: 1000; /* above the map and its buttons */
+  top: 12px;
+  left: 60px;
+  max-width: calc(100% - 72px);
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: var(--text);
+  color: white;
+  font-size: 14px;
+  animation: show 0s 1s backwards; /* hidden for one second, so it does not flash at each visit */
+}
+
+@keyframes show {
+  from {
+    visibility: hidden;
+  }
+}
+main {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
