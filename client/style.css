@@ -56,6 +56,80 @@ h1 {
     visibility: hidden;
   }
 }
+
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-variant-numeric: tabular-nums; /* all digits have the same width, so nothing shakes */
+}
+
+.controls span {
+  margin-left: 8px;
+  color: var(--soft-text);
+  font-size: 14px;
+}
+
+button,
+.controls label {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: white;
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+button:hover:enabled,
+.controls label:hover {
+  background: #f2f2f2;
+}
+
+button:disabled {
+  color: #999999;
+  cursor: default;
+}
+
+/* The three speeds: radio buttons that look like buttons */
+.speeds {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 8px;
+}
+
+legend {
+  float: left; /* a legend cannot stay on the same line without this */
+  margin-right: 4px;
+  font-size: 14px;
+}
+
+.controls input {
+  position: absolute;
+  opacity: 0; /* hidden, but still usable with the keyboard */
+}
+
+.controls label:has(:checked) {
+  border-color: var(--text);
+  background: var(--text);
+  color: white;
+}
+
+:focus-visible,
+.controls label:has(:focus-visible) {
+  outline: 3px solid #191919;
+  outline-offset: 2px;
+}
+
 main {
   position: relative;
   display: flex;

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Controls } from "./Controls.tsx";
 import "./style.css";
 import { useSimulation } from "./useSimulation.ts";
 import { VehicleMap } from "./VehicleMap.tsx";
@@ -8,15 +9,16 @@ const NOTICES = {
   lost: "Connection lost. Trying again every 2 seconds. The simulation will start from the beginning.",
 };
 
-// The whole page: title on top, map under it.
+// The whole page: title and buttons on top, map under them.
 export function App() {
-  const { status, snapshot } = useSimulation();
+  const { status, snapshot, send } = useSimulation();
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
   return (
     <>
       <header className="top">
         <h1>Live vehicles around Belval</h1>
+        <Controls snapshot={snapshot} connected={status === "connected"} send={send} />
       </header>
       <main>
         {status !== "connected" && (
