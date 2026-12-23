@@ -62,3 +62,30 @@ main {
   flex: 1;
   min-height: 0;
 }
+
+.map {
+  flex: 1;
+}
+/* Cars: blue when moving, orange when stopped, dark ring when selected */
+.car svg {
+  transform: rotate(var(--heading));
+}
+
+.car circle {
+  fill: var(--moving);
+  stroke: white;
+  stroke-width: 2;
+}
+
+.car path {
+  fill: white;
+}
+
+.car.stopped circle {
+  fill: var(--stopped);
+}
+
+.car.selected circle {
+  stroke: var(--text);
+  stroke-width: 4;
+}
