@@ -140,6 +140,51 @@ main {
 .map {
   flex: 1;
 }
+
+.panel {
+  width: 300px;
+  padding: 16px;
+  overflow-y: auto;
+  border-left: 1px solid var(--line);
+}
+
+.hint {
+  color: var(--soft-text);
+}
+
+.panel-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+h3 {
+  margin: 24px 0 8px;
+  font-size: 14px;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 16px;
+  margin: 16px 0 0;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+dt {
+  color: var(--soft-text);
+}
+
+dd {
+  margin: 0;
+}
+
 /* Cars: blue when moving, orange when stopped, dark ring when selected */
 .car svg {
   transform: rotate(var(--heading));
@@ -162,4 +207,18 @@ main {
 .car.selected circle {
   stroke: var(--text);
   stroke-width: 4;
+}
+
+/* On a phone, the details go under the map */
+@media (max-width: 700px) {
+  main {
+    flex-direction: column;
+  }
+
+  .panel {
+    width: auto;
+    height: 50%;
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
 }
